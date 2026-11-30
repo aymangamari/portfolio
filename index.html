@@ -342,6 +342,54 @@
       #main::after { opacity: .12; }
       #main > section:not(#accueil) { background-image: radial-gradient(ellipse 480px 360px at 100% 0,rgba(70,120,220,.12),transparent 100%); }
     }
+
+    /* Boutons d’accueil : dimensions et alignement communs */
+    #accueil .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    #accueil .hero-actions > a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-sizing: border-box;
+      height: 60px;
+      padding: 0 22px;
+      margin: 0;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      vertical-align: middle;
+      transition: box-shadow .2s, background .2s, color .2s;
+    }
+    #accueil .hero-actions > .button-dark {
+      background: #245eea;
+      color: #fff;
+      border: 1.5px solid #245eea;
+      box-shadow: 0 6px 18px rgba(36,94,234,.16);
+    }
+    #accueil .hero-actions > .button-dark:hover {
+      background: #194fcf;
+      border-color: #194fcf;
+    }
+    #accueil .hero-actions > a:hover,
+    #accueil .hero-actions > a:active { transform: none; }
+    #accueil .hero-actions > a:focus-visible {
+      outline: 3px solid #7ca8ff;
+      outline-offset: 4px;
+    }
+    @media (max-width: 680px) {
+      #accueil .hero-actions > a { width: 100%; height: auto; min-height: 60px; padding: 16px; white-space: normal; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #accueil .hero-actions > a { transition: none; }
+    }
   </style>
 </head>
 
