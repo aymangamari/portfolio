@@ -255,6 +255,93 @@
     @media (max-width: 680px) {
       .education { grid-template-columns: 1fr; }
     }
+
+    /* Bouton CV : mise en valeur, sans modifier le reste du site */
+    .hero-actions { flex-wrap: wrap; gap: 16px; }
+    .hero-actions .cv-download {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 10px; padding: 15px 18px; box-sizing: border-box;
+      background: #fff; color: #17365d; border: 1.5px solid #245eea;
+      border-radius: 8px; font-size: 14px; font-weight: 700;
+      text-decoration: none; box-shadow: 0 5px 20px rgba(36,94,234,.20);
+      transition: background .25s, color .25s, transform .25s, box-shadow .25s;
+    }
+    .cv-download svg { flex: none; }
+    .cv-download .cv-format {
+      padding: 5px 8px; border-radius: 5px; background: #eaf1ff;
+      color: #1749b9; font-size: 10px; font-weight: 700;
+    }
+    .hero-actions .cv-download:hover {
+      background: #245eea; color: #fff; transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(36,94,234,.35);
+    }
+    .hero-actions .cv-download:active { transform: translateY(0); }
+    .hero-actions .cv-download:focus-visible { outline: 2px solid #245eea; outline-offset: 4px; }
+    @media (prefers-color-scheme: dark) {
+      .hero-actions .cv-download { background: #18273b; color: #edf3ff; border-color: #a6cdff; }
+      .hero-actions .cv-download:hover { background: #245eea; color: #fff; }
+      .hero-actions .cv-download:focus-visible { outline-color: #a6cdff; }
+    }
+    @media (max-width: 680px) {
+      .hero-actions .cv-download { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-actions .cv-download { transition: none; }
+      .hero-actions .cv-download:hover, .hero-actions .cv-download:active { transform: none; }
+    }
+  
+    /* Reflets lumineux de la page d’accueil */
+    #accueil.hero { position: relative; isolation: isolate; }
+    #accueil.hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 100% 0%, rgba(92,153,255,.22), transparent 58%);
+    }
+    #accueil .hero-portrait {
+      border-radius: 16px;
+      box-shadow: 0 20px 45px -12px rgba(36,94,234,.24);
+    }
+    #accueil .hero-portrait img { border-radius: inherit; }
+    #accueil .hero-actions .cv-download {
+      border-radius: 18px;
+      border: 1.5px solid transparent;
+      background: linear-gradient(#fff,#fff) padding-box,
+                  linear-gradient(110deg,#38bdf8,#245eea,#735cff) border-box;
+      box-shadow: 0 12px 28px -4px rgba(36,94,234,.38), 0 0 18px rgba(56,189,248,.15);
+    }
+    #accueil .hero-actions .cv-download:hover {
+      color: #17365d;
+      box-shadow: 0 16px 35px -3px rgba(36,94,234,.48), 0 0 22px rgba(56,189,248,.25);
+    }
+    @media (prefers-color-scheme: dark) {
+      #accueil.hero::before { background: radial-gradient(ellipse at 100% 0%,rgba(60,115,220,.19),transparent 58%); }
+      #accueil .hero-actions .cv-download {
+        background: linear-gradient(#18273b,#18273b) padding-box,
+                    linear-gradient(110deg,#38bdf8,#759bff,#9b83ff) border-box;
+        color: #edf3ff;
+      }
+      #accueil .hero-actions .cv-download:hover { color: #fff; }
+    }
+  
+    /* Fond graphique inspiré de la maquette */
+    body { background: var(--paper, #fff); }
+    #main { position: relative; isolation: isolate; background: transparent; }
+    #main::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 520px 420px at 100% 0, rgba(112,169,248,.32), transparent 100%),
+      radial-gradient(ellipse 480px 360px at 8% 560px, rgba(126,173,245,.16), transparent 100%); }
+    #main::after { content: ""; position: absolute; top: 0; right: 0; width: min(42vw, 600px); height: 430px; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse 105% 105% at 110% -15%, rgba(216,232,255,.8) 0 64%, rgba(255,255,255,.65) 64.2% 64.5%, transparent 64.8%); }
+    #accueil.hero::before { background: none; }
+    #accueil .hero-portrait { position: relative; overflow: hidden; border-radius: 18px; background: linear-gradient(135deg,#a8cafa,#f1f5ff 48%,#b7d4ff); box-shadow: 0 24px 45px -16px rgba(45,99,190,.35); }
+    #accueil .hero-portrait img { position: relative; display: block; }
+    #accueil .hero-portrait::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(120,165,230,.18); }
+    #accueil .hero-actions .cv-download { border-radius: 18px; box-shadow: 0 18px 32px -7px rgba(36,94,234,.48), 0 0 16px rgba(56,189,248,.18); }
+    #main > section:not(#accueil) { background-image: radial-gradient(ellipse 480px 360px at 100% 0, rgba(126,173,245,.10), transparent 100%); }
+    @media (prefers-color-scheme: dark) {
+      #main::before { background: radial-gradient(ellipse 520px 420px at 100% 0,rgba(58,112,210,.24),transparent 100%); }
+      #main::after { opacity: .12; }
+      #main > section:not(#accueil) { background-image: radial-gradient(ellipse 480px 360px at 100% 0,rgba(70,120,220,.12),transparent 100%); }
+    }
   </style>
 </head>
 
@@ -324,10 +411,18 @@
             Explorer mes réalisations <span aria-hidden="true">↗</span>
           </a>
 
-          <a class="text-link"
+          <a class="cv-download"
              href="assets/CV_Ayman_GAMARI_PFE_CFO_CFA.pdf"
              download="CV_Ayman_GAMARI.pdf">
-            Télécharger mon CV <span aria-hidden="true">↓</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M4 16v5h16v-5"/>
+            </svg>
+            <span>Télécharger mon CV</span>
+            <span class="cv-format">PDF</span>
           </a>
         </div>
 
@@ -837,6 +932,3 @@
   </dialog>
 </body>
 </html>
-
-
-
